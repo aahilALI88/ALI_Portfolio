@@ -1,0 +1,17 @@
+# Render Blueprint: static portfolio site. Every push to main republishes it automatically.
+# (The GitHub Pages workflow keeps publishing to aahilali88.github.io/ALI_Portfolio as well.)
+services:
+  - type: web
+    name: alfred-pone-portfolio
+    runtime: static
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npx next build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://alfred-pone-portfolio.onrender.com
